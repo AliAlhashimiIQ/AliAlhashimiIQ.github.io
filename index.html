@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AntiScroll Focus</title>
+<meta name="description" content="An Android app that closes Reels, Shorts and TikTok the moment they open. Your messages, search and long videos keep working.">
+<meta name="theme-color" content="#FFC83D">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Jakarta;src:url(fonts/jakarta-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Jakarta;src:url(fonts/jakarta-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Readex;src:url(fonts/readex-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Readex;src:url(fonts/readex-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--sun:#FFC83D;--ink:#191C35;--stop:#E0392B;--gold:#E9AC12;--pad:clamp(20px,5vw,72px);--bar:clamp(14px,2.2vw,30px)}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:var(--sun);color:var(--ink);font:400 clamp(16px,1.25vw,20px)/1.55 Jakarta,Readex,system-ui,sans-serif;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto auto}
+:lang(ar){font-family:Readex,Jakarta,system-ui,sans-serif}
+header{display:flex;gap:24px;align-items:center;padding:clamp(16px,2.4vw,32px) var(--pad) 0;position:relative;z-index:2}
+header strong{font-weight:600;font-size:1.05em}
+button{font:inherit;color:inherit;background:none;border:0;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:.25em}
+a,button{border-radius:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.above{display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,21vw,300px);column-gap:var(--pad);padding:0 var(--pad);position:relative}
+h1{align-self:end;font-weight:600;font-size:clamp(2.7rem,7.6vw,7.6rem);line-height:1.02;letter-spacing:-.035em;padding:28px 0 clamp(24px,3.4vw,52px);max-width:9.5em;text-wrap:balance}
+:lang(ar) h1,h1:lang(ar){letter-spacing:0;line-height:1.25;font-size:clamp(2.4rem,6.4vw,6.4rem)}
+/* the feed runs in from the top of the page and stops on the line */
+.feed{position:relative;overflow:hidden;margin-top:-90px}
+.feed div{position:absolute;inset-inline:0;bottom:0;display:grid;gap:12px;animation:run 1.5s cubic-bezier(.12,.75,.2,1) both}
+.feed i{display:block;aspect-ratio:9/13;border-radius:14px;background:var(--gold);position:relative}
+.feed i:last-child{background:var(--ink);border-radius:14px 14px 0 0}
+.feed i::after{content:"";position:absolute;inset:0;margin:auto;width:22%;aspect-ratio:1;background:var(--sun);clip-path:polygon(18% 6%,92% 50%,18% 94%)}
+.feed i:last-child::after{width:36%;clip-path:none;background:none;border:clamp(6px,.8vw,11px) solid var(--stop);border-radius:50%}
+.feed i:last-child::before{content:"";position:absolute;inset:0;margin:auto;width:34%;height:clamp(6px,.8vw,11px);background:var(--stop);transform:rotate(45deg)}
+@keyframes run{from{transform:translateY(-190%)}}
+.line{height:var(--bar);background:var(--ink)}
+.below{padding:clamp(22px,3vw,44px) var(--pad) clamp(18px,2vw,30px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px var(--pad);align-items:center}
+.below p{max-width:34em}
+.get{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:.95em 1.5em;border-radius:10px;white-space:nowrap}
+.get:hover{background:#2b3060}
+footer{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 28px;font-size:.88em}
+footer a{color:inherit;text-underline-offset:.25em;padding:6px 0}
+@media(max-width:640px){
+ .above{grid-template-columns:minmax(0,1fr) 27vw;column-gap:18px}
+ h1{font-size:clamp(2.3rem,11.4vw,3.6rem)}
+ :lang(ar) h1{font-size:clamp(2.1rem,10vw,3.2rem)}
+ .below{grid-template-columns:1fr}
+ .get{justify-self:start}
+}
+@media(prefers-reduced-motion:reduce){.feed div{animation:none}}
+</style>
+</head>
+<body>
+<header><strong lang="en" dir="ltr">AntiScroll Focus</strong><button type="button" id="sw" lang="ar">العربية</button></header>
+<main style="display:contents">
+<section class="above">
+<h1 data-ar="هنا تنتهي الريلز والشورتس">Reels and Shorts end here</h1>
+<div class="feed" aria-hidden="true"><div><i></i><i></i><i></i><i></i></div></div>
+</section>
+<div class="line"></div>
+<section class="below">
+<p data-ar="تطبيق أندرويد يغلق الريلز والشورتس وتيك توك لحظة فتحها. رسائلك والبحث والفيديوهات الطويلة تبقى تعمل.">An Android app that closes Reels, Shorts and TikTok the moment they open. Your messages, search and long videos keep working.</p>
+<a class="get" href="https://play.google.com/store/apps/details?id=com.alialhashimi.noscroll" data-ar="حمّله من متجر جوجل">Get it on Google Play</a>
+<footer>
+<a href="https://docs.google.com/document/d/1Hm9eQF_7FuaN6UzICbJR7pM-CU1__hXkW57AheBz6w8/edit" data-ar="سياسة الخصوصية">Privacy policy</a>
+<a href="mailto:fikrlab.app@gmail.com" lang="en" dir="ltr">fikrlab.app@gmail.com</a>
+</footer>
+</section>
+</main>
+<script>
+const r=document.documentElement,b=document.getElementById('sw'),els=[...document.querySelectorAll('[data-ar]')];
+els.forEach(e=>e.dataset.en=e.textContent);
+function set(l){r.lang=l;r.dir=l==='ar'?'rtl':'ltr';els.forEach(e=>e.textContent=e.dataset[l]);b.textContent=l==='ar'?'English':'العربية';b.lang=l==='ar'?'en':'ar'}
+const q=new URLSearchParams(location.search).get('lang');
+set(q==='ar'||q==='en'?q:(navigator.language||'').startsWith('ar')?'ar':'en');
+b.onclick=()=>set(r.lang==='ar'?'en':'ar');
+</script>
+</body>
+</html>
